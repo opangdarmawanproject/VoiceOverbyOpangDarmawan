@@ -19,3 +19,9 @@ ONNX Runtime Web and lamejs are loaded from the pinned jsDelivr CDN versions. Re
 
 ## Test
 Local Node.js ONNX Runtime Web WASM smoke test, using the exact pinned Supertonic 3 assets: "Nah, apa kabar? Yuk, ngobrol sebentar." produced 161858 non-silent mono samples at 44100 Hz (~3.67 seconds). Both WAV and MP3 were encoded and verified by ffprobe. Hosted browser testing is separate from this smoke test.
+
+## Podcast Duo (v2)
+Auto mode detects Pria: / Wanita: labels, including **Pria:** and **Wanita**: Markdown. Podcast Duo selects M1–M5 and F1–F5 separately, with independent speaking speeds, pause between speakers, and per-segment level balance. WAV and MP3 are produced locally. Target duration accepts mm:ss, hh:mm:ss, or seconds; a bounded WSOLA time-scale adjustment (80%–125% of natural duration) preserves local pitch approximately without sample-rate resampling. If outside this range, the natural result is exported with a warning. The target is optional. ArboTTS and solo narration remain available.
+
+### v2 smoke test
+Actual pinned Supertonic 3 WASM inference of two Indonesian turns in F1 and M1 succeeded, with Markdown labels excluded. Native audio duration 4.866 s, adjusted 5.1095 s, valid 44.1 kHz mono PCM WAV and MP3 verified by ffprobe (MP3 padding ~0.037 s). Tests cover parser, target limits, chunking, speaker order and mock target integration; hosted UI testing is separate.
